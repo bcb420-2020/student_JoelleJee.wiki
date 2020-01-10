@@ -1,0 +1,7 @@
+== Github Setup ==
+# My repository was added to the [https://github.com/bcb420-2020 bcb420-2020 github organization]
+# My Wiki Page in the bcb420-2020 group was setup to include my info, course journal, and insights.
+# Link to my wiki and repo was added to the main [https://github.com/bcb420-2020/Student_Wiki/wiki Student Wiki page]
+
+== Docker ==
+# To install [https://docs.docker.com/docker-for-windows/install/ Docker Desktop for Windows], I had to update Windows to 10 Pro.
