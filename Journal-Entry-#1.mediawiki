@@ -4,4 +4,4 @@
 # Link to my wiki and repo was added to the main [https://github.com/bcb420-2020/Student_Wiki/wiki Student Wiki page]
 
 == Docker ==
-# To install [https://docs.docker.com/docker-for-windows/install/ Docker Desktop for Windows], I had to update Windows to 10 Pro.
+# To install [https://docs.docker.com/docker-for-windows/install/ Docker Desktop for Windows], I had to update Windows to 10 Education.
