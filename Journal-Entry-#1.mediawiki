@@ -1,7 +1,22 @@
+== Objective ==
+* Setup Github repo for BCB420
+* Build virtual environment using Docker
+
 == Github Setup ==
 # My repository was added to the [https://github.com/bcb420-2020 bcb420-2020 github organization]
 # My Wiki Page in the bcb420-2020 group was setup to include my info, course journal, and insights.
 # Link to my wiki and repo was added to the main [https://github.com/bcb420-2020/Student_Wiki/wiki Student Wiki page]
+# git cloned the repository to have a local copy on my computer.
 
 == Docker ==
-# To install [https://docs.docker.com/docker-for-windows/install/ Docker Desktop for Windows], I had to update Windows to 10 Education.
+# Created an account on [https://www.docker.com/products/docker-desktop Docker]
+# To install [https://docs.docker.com/docker-for-windows/install/ Docker Desktop for Windows], I had to update Windows 10 Home to Education.
+# git cloned [https://github.com/bcb420-2020/General_Course_Info General_Course_Info] into my repository to have a local copy of the [https://github.com/bcb420-2020/General_Course_Info/blob/master/Dockerfile dockerfile]
+#*moved the Dockerfile to my repo then deleted General_Course_Info repo
+# Read the Docker Document to see how to create an image and an instance 
+#*[https://docs.docker.com/engine/reference/commandline/image_build/ Command for building an image with dockerfile]: ''docker image build [OPTIONS] PATH | URL | -''
+#*[https://docs.docker.com/engine/reference/commandline/create/ Command for creating an instance]: ''docker create [OPTIONS] IMAGE [COMMAND] [ARG...]''
+# Opened up the terminal and typed in the following two commands to build an image and a container using that image.
+#*docker image build student_JoelleJee
+#*
+
