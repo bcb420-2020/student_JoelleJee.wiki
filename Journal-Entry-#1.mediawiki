@@ -20,3 +20,6 @@
 #*docker image build student_JoelleJee
 #*docker create student_JoelleJee
 
+== Conclusion & Outlook for Next Week ==
+* Successfully created an image an an instance using Docker
+* For next week review basic R to prep for the quiz
