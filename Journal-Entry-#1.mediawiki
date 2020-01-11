@@ -18,7 +18,9 @@
 #*[https://docs.docker.com/engine/reference/commandline/create/ Command for creating an instance]: ''docker create [OPTIONS] IMAGE [COMMAND] [ARG...]''
 # Opened up the terminal and typed in the following two commands to build an image and a container using that image.
 #*docker image build student_JoelleJee
-#*docker create student_JoelleJee
+#*docker images
+#** this command shows the available repositories
+#*docker create bioconductor/release_core2
 
 == Conclusion & Outlook for Next Week ==
 * Successfully created an image an an instance using Docker
