@@ -23,5 +23,5 @@
 #*docker create bioconductor/release_core2
 
 == Conclusion & Outlook for Next Week ==
-* Successfully created an image an an instance using Docker
+* Successfully created an image an an container using Docker
 * For next week review basic R to prep for the quiz
