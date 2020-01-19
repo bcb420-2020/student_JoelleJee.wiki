@@ -7,7 +7,7 @@ __TOC__
 * Link to course Repo: [https://github.com/bcb420-2020/student_JoelleJee/]
 
 == Journal Entries ==
-[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%231 Journal Entry 1 - Initial Setup]
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%231 Journal Entry #1 - Initial Setup]
 
-[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%232 Journal Entry 2 - Initial Setup]
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%232 Journal Entry #2 - General Course Prep 1]
 == Insights ==
