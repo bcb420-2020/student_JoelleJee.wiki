@@ -9,5 +9,5 @@ __TOC__
 == Journal Entries ==
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%231 Journal Entry #1 - Initial Setup]
 
-[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%232 Journal Entry #2 - General Course Prep 1]
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%232 Journal Entry #2 - Basic Course Prep 1]
 == Insights ==
