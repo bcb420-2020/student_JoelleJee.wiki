@@ -25,3 +25,6 @@
 == Conclusion & Outlook for Next Week ==
 * Successfully created an image an an container using Docker
 * For next week review basic R to prep for the quiz
+
+== Next Journal Entry ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%232 Journal Entry #2 - Basic Course Prep]
