@@ -4,7 +4,7 @@
 
 == Time == 
 * Expected: 1 hr
-* Took:
+* Took: 2 hrs
 
 == Installing R and R Studio ==
 
@@ -60,8 +60,9 @@ Notes:
 == Subsetting and filtering R objects ==
 
 * '''grep("Tet", plasmidData$Marker)''' matches substring "Tet" in rows of ''plasmidData$Marker'' and returns a vector of indices (rows)
-** ex) '''plasmidData[grep("Tet", plasmidData$Marker), ]''' returns all rows of ''plasmidData'' that has the substring "Tet" in its ''Marker'' column
- 
+** ex) '''plasmidData[grep("Tet",plasmidData$Marker), ]''' returns all rows of ''plasmidData'' that has the substring "Tet" in its ''Marker'' column
+
+
 == Control structures of R ==
 
 Notes:
@@ -71,4 +72,9 @@ Notes:
 ** ultimately still, vectorized functions are much better
 * Use '''for (i in seq_along(v))''' instead of '''for (i in 1:length(v))''' in case ''v'' is empty
 ** '''seq_along(v)''' builds a vector of indices over vector ''v''
- 
+
+== R Functions ==
+
+Notes:
+* Instead of giving a default value to a parameter, use '''if (missing(param1)) {do}''' to allow more complex computation to be done
+
