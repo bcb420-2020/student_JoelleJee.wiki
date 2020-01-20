@@ -1,3 +1,23 @@
 == Objective ==
 * Learn about the concept of abstractions in bioinformatics
 * Can apply that concept to a complex biological situation
+
+== Concept of Abstraction ==
+
+Notes on [https://bcb420-2020.github.io/Bioinfo_Basics/boris_docs/BIN-Abstractions.pdf “Abstractions” for Bioinformatics]<ref> Steipe, B. (2017 Sept, 19). Abstractions. Retrieved from https://bcb420-2020.github.io/Bioinfo_Basics/boris_docs/BIN-Abstractions.pdf</ref>:
+* Goal of Bioinformatics: making biology computable. To do so, firstly we have to abstract biology into meaningful concepts that can map back to biological entities.
+** working with abstractions is working with the representation of the biological entities
+* Defining abstraction:
+*# determine what's fundamental and essential
+*# from there we can come up with additional rules
+*# allows us to enumerate all possibilities and compare them to come up with the optimal
+* Structuring an abstraction:
+*# define labels with "controlled vocabularies" - numerically controlled vocabs and synonym constrained vocabs
+*# structure relationships
+* Numerically controlled vocabulary (NB): defining a unique number to an item
+** e.g. chemical elements; calcium = 20
+* Synonym constrained vocabulary (CV): using only one label for an identity
+** e.g. only use "calcium", not "Ca", "Calcium", "Ca++", etc
+* Ontology: a set of terms and their relationships
+** a structured CV
+
