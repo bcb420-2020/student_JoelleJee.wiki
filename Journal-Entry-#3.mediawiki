@@ -1,0 +1,74 @@
+== Objective ==
+* Go over the R basics as review to prep for the upcoming quiz
+* These units I've gone through in BCH441; so the notes will be very brief
+
+== Time == 
+* Expected: 1 hr
+* Took:
+
+== Installing R and R Studio ==
+
+Notes:
+* '''library()''' opens a window that shows the lists of packages installed in my computer
+* '''search()''' shows which packages are currently loaded
+* '''library(help="package name")''' loads the package info
+* After loading a package with "library()", use '''ls("package:package name")''' lists all functions in that package
+* Bioconductor project uses '''Biocmanager::install()'''
+* Installing packages not from CRAN or Bioconductor requires the '''devtools package'''
+* The '''sos package''' enables us to find desired packages very efficiently:
+** '''sos::findFN("moving average")'''
+
+== Setup R to work with it ==
+
+Notes:
+* '''.Rprofile''' is an R scrip that runs automatically on startup of a project.
+* Save a variable from the workspace with '''save(a, "tmp.RData")''' then '''load("temp.RData)'''
+* '''rm(list=setdiff(ls(), "task_counter"))''' removes every item from the workspace except 'task_counter'
+
+== Getting help for R ==
+
+Notes:
+* '''help(<function name>)''' is equivalent to '''?<function name>'''
+* '''apropos("med")''' looks for all functions that contain the string "med"
+** can use regex within apropos. ex) '''apropos("^med")'''
+
+== Basics of R syntax ==
+
+Notes:
+* '''7%%2''': modulo operation
+* '''7%/%2''': integer division
+
+== R scalars and vectors ==
+
+Notes:
+* '''summary(myVec)''' gives a summary statistics of a vector
+** minimum, maximum, median, ...
+* Change the dimension of a vector, ''a'', with '''dim(a) <- c(2,6)'''
+
+== R "data frames" ==
+
+Notes:
+* Load data frame with '''read.table()'''
+** make it a habit to have one of its parameters, ''stringsAsFactors = False''
+
+== R "Lists" ==
+
+Notes:
+* Lists are much more flexible than vectors; they don't need to be all the same type
+** ex) '''list(size = 4245, marker = c("Tet", "Cam"), ori = "p15A")'''
+
+== Subsetting and filtering R objects ==
+
+* '''grep("Tet", plasmidData$Marker)''' matches substring "Tet" in rows of ''plasmidData$Marker'' and returns a vector of indices (rows)
+** ex) '''plasmidData[grep("Tet", plasmidData$Marker), ]''' returns all rows of ''plasmidData'' that has the substring "Tet" in its ''Marker'' column
+ 
+== Control structures of R ==
+
+Notes:
+* '''ifelse(runif(10) > 0.5, "pickles", "cucumbers")''' is a vectorized function that acts like an if/else construct
+** output is a vector
+* Before a for loop, should pre-allocate memory anywhere I can to save time in dynamically growing the vectors
+** ultimately still, vectorized functions are much better
+* Use '''for (i in seq_along(v))''' instead of '''for (i in 1:length(v))''' in case ''v'' is empty
+** '''seq_along(v)''' builds a vector of indices over vector ''v''
+ 
