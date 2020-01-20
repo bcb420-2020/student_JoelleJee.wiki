@@ -1,0 +1,88 @@
+== Objective ==
+* Understand the general course layout and what is expected from the students.
+
+== Time == 
+* Expected: 1 hr
+* Took:
+
+== Wiki-Editing ==
+In this class I will be using MediaWiki to edit my Course Journal
+* check [http://meta.wikimedia.org/wiki/Help:Editing extensive formatting]
+* check [http://meta.wikimedia.org/wiki/Help:Formula math markup]
+
+Notes:
+# Format a box around text by leaving a blank in the beginning of a line
+# Semicolon at the beginning of line for term; colon at the beginning of the next line for definition
+# Categories, templates, and name signing are not implemented in github wiki
+
+== Course Journal ==
+
+Notes:
+# No need to document static data
+#* ex) no need to copy a GenBank record into my journal entry
+# Document only the crucial data from variable data
+# Analyze the results
+# Note my conclusion; provide interpretation of what the results mean
+# Cross referencing can be done with "anchors":
+#* <pre><span id=“{some-label}”><\span> for the anchor, and append #{some-label} to the page URL.</pre>
+# Always create stereo view when assigned to create images of molecules
+#* <pre><source></source></pre>
+
+== Plagiarism ==
+
+Notes:
+# FULL DISCLOSURE IN THIS COURSE: all sources must be referenced.
+# All unoriginal ideas have an author; need to reference 
+# Use APA citation format
+
+== Data Backup Best Practice ==
+
+Notes:
+# No backup is a backup unless recovery of data has been tested and shown to work.
+# Off-machine storage is not optimal because it isn't automatic backup
+
+== Netiquette ==
+
+;Netiquette
+:collection of social conventions for communication on the Internet
+
+Rules of Thumb:
+# Be kind
+# Double check who you're replying to
+# Use meaning subject/titles
+#* if I want to change the subject line, use the following format: "New subject (was: Old Subject)"
+# Don't hijack threads; aka don't pose a new question to an already existing thread
+# Check the discussion first before asking a question
+# Describe the problems I ran into as clearly as possible
+#* where the problem arose
+#* how I think the problem arose
+#* give enough information for the other person to be able to reproduce the problem
+# Don't use screenshots when asking for help
+#* practice creating Minimal Working Example (MWE)
+#* use function ''dput()'' to obtain the code that generated a particular plot
+# Make sure to let the contributor know if their input helped
+
+== Technical Questions ==
+
+Resources for asking technical questions:
+* [https://www.r-project.org/posting-guide.html R Help Mailing List Posting Guide]
+* [https://stackoverflow.com/help/minimal-reproducible-example How to create a Minimal, Complete, and Verifiable example]
+* [http://www.catb.org/~esr/faqs/smart-questions.html How to Ask Questions the Smart Way for the Technical Minded]
+
+Notes:
+* Be brief, but do not risk clarity
+* Provide a complete set of codes and comments to reproduce the problem
+* Clearly describe the problem and the problem only
+
+== Information Sources for Bioinformatics ==
+
+Notes on [https://bcb420-2020.github.io/General_course_prep/boris_docs/FND-BIN-Concepts.pdf Introductory notes on Bioinformatics Concepts] <ref>Steipe, B. (2019 Dec, 24). Bioinformatics Concepts. Retrieved from https://bcb420-2020.github.io/General_course_prep/boris_docs/FND-BIN-Concepts.pdf </ref>:
+;Bioinformatics and Computational Biology
+:Data management and modeling are the fundamental task of bioinformatics
+* NCBI (National Center for Biotechnology Information) is one of the world's major database centers for sequence and genome data.
+* One of our jobs is to make biological data readily accessible and build tools for analysis of that data
+* We understand biology by abstraction; building models
+
+Notes on [https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf Introductory notes on information sources for bioinformatics]<ref>Steipe, B. (2019 Dec, 24). Bioinformatics Information Sources. Retrieved from https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf</ref>
+
+
