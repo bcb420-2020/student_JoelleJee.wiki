@@ -1,0 +1,3 @@
+== Objective ==
+* Learn about the concept of abstractions in bioinformatics
+* Can apply that concept to a complex biological situation
