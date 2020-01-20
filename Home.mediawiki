@@ -8,6 +8,8 @@ __TOC__
 
 == Journal Entries ==
 
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%235---Storing Data Journal Entry #5 - Storing Data]
+
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/%234---Abstractions-for-Bioinformatics Journal Entry #4 - Abstractions for Bioinformatics]
 
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%233 Journal Entry #3 - R basics]
