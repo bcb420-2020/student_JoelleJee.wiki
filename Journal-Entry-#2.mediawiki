@@ -88,3 +88,8 @@ Notes on [https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_
 * Portals are useful source of information only if they are up to date
 * Check [https://bioinformatics.ca/] for workshops and resources for bioinformatics
 
+== Outlook for the Next Tasks ==
+* Go over R basics to prep for the Quiz
+
+== Next Journal Entry ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%233 Journal Entry #3 - R basics]
