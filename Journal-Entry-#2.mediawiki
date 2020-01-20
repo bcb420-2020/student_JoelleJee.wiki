@@ -3,7 +3,7 @@
 
 == Time == 
 * Expected: 1 hr
-* Took:
+* Took: 2 hrs
 
 == Wiki-Editing ==
 In this class I will be using MediaWiki to edit my Course Journal
@@ -83,6 +83,8 @@ Notes on [https://bcb420-2020.github.io/General_course_prep/boris_docs/FND-BIN-C
 * One of our jobs is to make biological data readily accessible and build tools for analysis of that data
 * We understand biology by abstraction; building models
 
-Notes on [https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf Introductory notes on information sources for bioinformatics]<ref>Steipe, B. (2019 Dec, 24). Bioinformatics Information Sources. Retrieved from https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf</ref>
-
+Notes on [https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf Introductory notes on information sources for bioinformatics]<ref>Steipe, B. (2019 Dec, 24). Bioinformatics Information Sources. Retrieved from https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf</ref>:
+* Need to develop the ability to evaluate the validity of information achieved on the internet
+* Portals are useful source of information only if they are up to date
+* Check [https://bioinformatics.ca/] for workshops and resources for bioinformatics
 
