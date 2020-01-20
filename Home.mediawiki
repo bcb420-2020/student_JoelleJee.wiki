@@ -7,6 +7,9 @@ __TOC__
 * Link to course Repo: [https://github.com/bcb420-2020/student_JoelleJee/]
 
 == Journal Entries ==
+
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%234 Journal Entry #4 - Abstractions for Bioinformatics]
+
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%233 Journal Entry #3 - R basics]
 
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%232 Journal Entry #2 - Basic Course Prep]
