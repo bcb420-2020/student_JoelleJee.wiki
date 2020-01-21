@@ -8,7 +8,7 @@ __TOC__
 
 == Journal Entries ==
 
-[https://github.com/bcb420-2020/student_JoelleJee/wiki/%236---Lecture-3-Notes Journal Entry #5 - Lecture 3 Notes]
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%236---Lecture-3-Notes Journal Entry #6 - Lecture 3 Notes]
 
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/%235---Storing-Data Journal Entry #5 - Storing Data]
 
