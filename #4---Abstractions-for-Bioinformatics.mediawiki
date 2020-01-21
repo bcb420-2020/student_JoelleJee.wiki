@@ -1,4 +1,4 @@
-== Objective ==
+= Abstractions for Bioinformatics - Objective =
 * Learn about the concept of abstractions in bioinformatics
 * Can apply that concept to a complex biological situation
 
@@ -21,3 +21,100 @@ Notes on [https://bcb420-2020.github.io/Bioinfo_Basics/boris_docs/BIN-Abstractio
 * Ontology: a set of terms and their relationships
 ** a structured CV
 
+= Storing Data - Objectives =
+* Review how to learn, store, validate data in JSON format
+
+== Time ==
+* Expected: 30 min
+* Took: 30 min
+
+Notes:
+* JSON format data:
+ [
+   { "name" : "MBP1_SACCE",
+     "RefSeqID" : "NP_010227",
+     "UniProtID" : "P39678",
+     "taxonomyID" : 559292,
+     "sequence" : [
+        "MSNQIYSARYSGVDVYEFIHSTGSIMKRKKDDWVNATHILKAANFAKAKRTRILEKEVLKETHEKVQGGF",
+        "GKYQGTWVPLNIAKQLAEKFSVYDQLKPLFDFTQTDGSASPPPAPKHHHASKVDRKKAIRSASTSAIMET",
+        "KRNNKKAEENQFQSSKILGNPTAAPRKRGRPVGSTRGSRRKLGVNLQRSQSDMGFPRPAIPNSSISTTQL",
+        "PSIRSTMGPQSPTLGILEEERHDSRQQQPQQNNSAQFKEIDLEDGLSSDVEPSQQLQQVFNQNTGFVPQQ",
+        "QSSLIQTQQTESMATSVSSSPSLPTSPGDFADSNPFEERFPGGGTSPIISMIPRYPVTSRPQTSDINDKV",
+        "NKYLSKLVDYFISNEMKSNKSLPQVLLHPPPHSAPYIDAPIDPELHTAFHWACSMGNLPIAEALYEAGTS",
+        "IRSTNSQGQTPLMRSSLFHNSYTRRTFPRIFQLLHETVFDIDSQSQTVIHHIVKRKSTTPSAVYYLDVVL",
+        "SKIKDFSPQYRIELLLNTQDKNGDTALHIASKNGDVVFFNTLVKMGALTTISNKEGLTANEIMNQQYEQM",
+        "MIQNGTNQHVNSSNTDLNIHVNTNNIETKNDVNSMVIMSPVSPSDYITYPSQIATNISRNIPNVVNSMKQ",
+        "MASIYNDLHEQHDNEIKSLQKTLKSISKTKIQVSLKTLEVLKESSKDENGEAQTNDDFEILSRLQEQNTK",
+        "KLRKRLIRYKRLIKQKLEYRQTVLLNKLIEDETQATTNNTVEKDNNTLERLELAQELTMLQLQRKNKLSS",
+        "LVKKFEDNAKIHKYRRIIREGTEMNIEEVDSSLDVILQTLIANNNKNKGAEQIITISNANSHA"]
+   } 
+ ]
+* Use package '''jsonlite''' to read and edit this data
+ x <- jsonlite::fromJSON("./data/MBP1_SACCE.json")
+ str(x)
+ 'data.frame':	1 obs. of  5 variables:
+ $ name      : chr "MBP1_SACCE"
+ $ RefSeqID  : chr "NP_010227"
+ $ UniProtID : chr "P39678"
+ $ taxonomyID: int 559292
+ $ sequence  :List of 1
+  ..$ : chr  "MSNQIYSARYSGVDVYEFIHSTGSIMKRKKDDWVNATHILKAANFAKAKRTRILEKEVLKETHEKVQGGF" "GKYQGTWVPLNIAKQLAEKFSVYDQLKPLFDFTQTDGSASPPPAPKHHHASKVDRKKAIRSASTSAIMET" "KRNNKKAEENQFQSSKILGNPTAAPRKRGRPVGSTRGSRRKLGVNLQRSQSDMGFPRPAIPNSSISTTQL" "PSIRSTMGPQSPTLGILEEERHDSRQQQPQQNNSAQFKEIDLEDGLSSDVEPSQQLQQVFNQNTGFVPQQ" ...
+
+= Bioinformatics Databases - Objectives = 
+* Review the construction principles for database systems
+* Explore the use of databases (ex. NAR) in bioinformatics
+
+== Time ==
+* Expected: 40min
+* Took: 25 min
+
+Notes on [https://bcb420-2020.github.io/Bioinfo_Basics/boris_docs/BIN-Databases.pdf construction principles for large, multi-user, scalable database systems] <ref>Steipe, B. (2017 Oct, 1). Databases. Retrieved from https://bcb420-2020.github.io/Bioinfo_Basics/boris_docs/BIN-Databases.pdf</ref>
+* A Database System contains not only the data, but the tools to make the data easily accessible for retrieval with consistent interfaces
+* The four ACID requirements of the storage management system guarantees that users' request don't interfere with each other
+** '''Atomicity''': each data transaction is either a complete success or complete failure; this prevents transaction from halter midway and remaining in an inconsistent state.
+** '''Consistency''': all transactions start with a valid state and result in a valid state
+** '''Isolation''': the final state of the database after performing transactions concurrently in a multi-user system and in a sequence are equivalent to each other
+** '''Durability''': system tolerates any crashes, power losses, etc.
+
+== Database ==
+* The [https://academic.oup.com/nar/issue/47/D1 Nucleic Acids Research (NAR)] is a large database of molecular biology subjects; genome structure, gene expression and its regulation, proteins and their domains, protein-protein interactions.
+
+= The NCBI Database and Services - Objectives =
+* Review the Entrez system of NCBI databases and its tools
+* Review how to cross reference a general search result to a RefSeq protein database
+
+== Time ==
+* Expected: 40 min
+* Took: 35 min
+
+== NCBI database ==
+Notes on the [https://www.ncbi.nlm.nih.gov/pubmed/30395293 introductory article on NCBI database resources]:
+ NCBI Resource Coordinators (2019) Database Resources of the National Center for Biotechnology Information. 
+ Nucleic Acids Res 47:D23-D28. (pmid: 27899561)
+* National Center for Biotechnology Information (NCBI) is a large online resource for biological data
+** includes GenBack nucleic acid sequence database
+** includes the PubMed database 
+* The Entrez system is the search/retrieval system of their database
+* Provides custom implementations of the BLAST program
+* [www.ncbi.nlm.nih.gov homepage]
+
+== Entrez Search Options ==
+See [https://www.ncbi.nlm.nih.gov/books/NBK3837/ Entrez Help Page for reference]
+
+Boolean Operators:
+* AND: self explanatory
+* OR: self explanatory
+* NOT: search for the term on the left but not the term on the right of the operator
+
+Wild Cards / Query Truncation
+* replace the endings of a term with an asterisk
+** e.g. NC_0000*[Accession] AND Human[Organism]
+
+Filters
+* Apply filters to a search result by clicking on the left-most column
+
+= Conclusion & Outlook =
+* Reviewed some of the materials from BCB441 to prep for the Quiz
+* For the next class, review my journal entries
+* Prep for next class
