@@ -14,6 +14,10 @@ Data:
 
 All procedures below are done on R Notebook.
 
-Data Installation:
+Download Data:
 # Install and load package GEOquery Bioconductor package
-
+# Download the GSO Series data (GSE)
+#*''gse <nowiki><-</nowiki> GEOquery::getGEO("GSE40266", GSEMatrix = FALSE)''
+#* The GSE data structure is a composed of two data structures, GSM and GPL.
+#* ''GSMList(gse)'' and ''GPLList(gse)'' gives list of all GSM and GPL objects in GSE
+# Convert the loaded GSE to an ExpressionSet
