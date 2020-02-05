@@ -23,3 +23,6 @@ __TOC__
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%231 Journal Entry #1 - Initial Setup]
 
 == Insights ==
+
+== Assignments ==
+[https://github.com/bcb420-2020/student_JoelleJee/blob/master/A1.html Assignment #1]
