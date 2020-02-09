@@ -1,4 +1,4 @@
-== Objective ==
+= Objective =
 * Choose an interesting data set that satisfies the below criteria:
 ** human cells or tissue
 ** interesting experiment that reflects a physiological response to an experimental condition
@@ -8,23 +8,229 @@
 * Normalize data
 * Properly document the result and the interpretation of it
 
-== Procedure ==
-Data:
-* Selected [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40266 GSE40266] as it satisfies all criteria stated in the objective
+= Procedure =
+== Data ==
+* Selected [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121992 GSE121992] as it satisfies all criteria stated in the objective
+* Quick summary of the study (Yu, et al. 2019):
+** high expresssion of HbF is known to benefit sickle cell anemia patients
+** prove that the Nucleosome Remodeling and Deacetylase complex member MBD2 knock-out in primary human erythroid cells were able to significantly elevate the gamma/gamma+beta mRNA expression of HbF
+** performed RNA-sequencing of the MBD2KO and the control (sgCSR) cells before and after differentiation to measure the effect of deficiency of MBD in erythroid differentiation.
+** found that MBD2KO in primary human erythroid cells significantly elevate the gamma/gamma+beta mRNA expresssion of HbF without changing the morphological appearance after differentiation compared to controls
+** therapies targeting MBD2 can ameliorate the underlying pathophysiological defects in sickle cell anemia and beta (beta)-thalassemia.
+* Sample groups:
+** 1_S5_L003, 2_S6_L003, 3_S7_L003: RNA-seq HUDEP2 sgSCR pre-differentiation rep 1, 2, 3
+** 4_S8_L003, 5_S9_L003, 6_S10_L003: RNA-seq HUDEP2 MBD2KO pre-differentiation rep 1, 2, 3
+** 7_S11_L003, 8_S12_L003, 9_S13_L003: RNA-seq HUDEP2 sgSCR post-differentiation rep 1, 2, 3
+** 10_S14_L003, 11_S15_L003, 12_S16_L003: RNA-seq HUDEP2 MBD2KO post-differentiation rep 1, 2, 3
 
 All procedures below are done on R Notebook.
 
 <br />
-Download Data:
+== Data Information ==
 # Install and load package GEOquery Bioconductor package
 # Download the GSO Series data (GSE)
 #*''gse <nowiki><-</nowiki> GEOquery::getGEO("GSE40266", GSEMatrix = FALSE)''
 #* The GSE data structure is a composed of two data structures, GSM and GPL.
 #* ''GSMList(gse)'' and ''GPLList(gse)'' gives list of all GSM and GPL objects in GSE
-# Convert the loaded GSE to an ExpressionSet
-## get the probeset ordering with ''GPLList()''
-## make a data matrix of the GSM value column, in the order that matches the probesets
-## log2 the values
-## use the probeset as row names and GSMList as column names 
-## create new ExpressionSet with ''new('ExpressionSet')''
-#* more details [https://bioconductor.org/packages/release/bioc/vignettes/GEOquery/inst/doc/GEOquery.html GEOquery vignette]
+#* Overview the general information of this dataset
+ Title of Platform: Illumina HiSeq 2500 (Homo sapiens)
+ Submission Date: Mar 14 2013
+ Last Update Date: Mar 27 2019
+ Organism: Homo sapiens
+ Number of GEO datasets using this study: 5972
+ Number of GEO samples using this study: 161580
+
+== Download the Supplementary Data ==
+# Get the supplementary files with ''GEOquery::getGEOSuppFiles('GSE121992')''
+# Read the supplementary file with ''read.delim(supp_file, ...)''
+
+== Data Filtering and Normalizing ==
+# Filter weakly expressed, noninformative genes using edgeR; remove features less than 1 read per million in 3 of the samples
+## calculate cpm (count per million) with ''edgeR::cpm()''
+## get indices of genes we want to keep with ''rowSums(cpms > 1) >= 3''
+
+== Mapping Gene IDs to HUGO Gene Symbols ==
+Some gene IDs won't be matched to HGNC symbol. Some may match to more than one. Some may match to the same gene symbol. Luckily, my gene IDs all matched uniquely to just one gene symbol. However, there were quite a few (~15%) gene Ids that did not match to a gene symbol and multiple genes that matched to the same gene symbol.
+This section will describe how I first mapped, and dealt with this problem.
+
+* Used R package biomaRt to map the Human Ensembl Gene Ids to HGNC gene symbols.
+** first need to define our "mart" to use for retrieving gene id to HGNC gene symbols with <br />''biomaRt::useMart("ensembl", dataset = hsapiens_gene_ensembl", host = uswest.ensembl.org", ensemblRedirect = FALSE)''
+** get the ensemble ID to HGNC gene symbol conversion table with <br /> ''biomaRt::getBM(attributes = c("ensembl_gene_id","hgnc_symbol"), filters = "ensembl_gene_id", values = HbF_exp_filtered$Geneid, mart = ensembl)''
+** above processes are computationally expensive, so smart thing to do is save the output table into an .rds file and load that when reproducing this procedure (use ''file.exists()'' and ''readRDS()'')
+* Had to remove the rows (gene Ids) that did not map to a hgnc gene symbol because gene symbols were not given in the original dataset
+** ''mapped_genes <nowiki><-</nowiki> merge(HbF_id_conversion, HbF_exp_filtered, by.x = 1, by.y = 1, all.y = FALSE)''
+* For genes mapped to the same symbol, I took the mean of the counts 
+** ''aggregate(gene_counts, list(hgnc_symbol), mean)''
+
+== Normalizing Data with Trimmed Mean of M-values (TMM) ==
+Reasons for using TMM
+* It is a way of computing the average of data excluding the extremes of the data points. 
+* It does not require modification prior to normalization.
+* Using R package edgeR, we can compute normalize data using TMM very easily.
+
+Steps:
+# Create an edgeR container for RNASeq count data
+#* ''d <nowiki><-</nowiki> edgeR::DGEList(counts = filtered_data_matrix, group = samples$cell.type)'', where ''filtered_data_matrix'' is a matrix of gene counts, and the rownames are the gene names.
+#* ''d'' looks like... ## An object of class "DGEList"
+ ## $counts
+ ##        sgSCR_pre_r1 sgSCR_pre_r2 sgSCR_pre_r3 MBD2KO_pre_r1 MBD2KO_pre_r2
+ ## A2M              17           17           14            19            10
+ ## A2ML1            11           15            8            11             5
+ ## A4GALT          130          231          163           292           218
+ ## AAAS             87          130           88           111           127
+ ## AACS            527          768          580           354           326
+ ##        MBD2KO_pre_r3 sgSCR_post_r1 sgSCR_post_r2 sgSCR_post_r3 MBD2KO_post_r1
+ ## A2M               19            23            32            32             25
+ ## A2ML1              9             8            10             9             13
+ ## A4GALT           194           272           355           237            171
+ ## AAAS              72           173           203           132            118
+ ## AACS             281           507           590           440            192
+ ##        MBD2KO_post_r2 MBD2KO_post_r3
+ ## A2M                19             20
+ ## A2ML1              22             12
+ ## A4GALT            228            160
+ ## AAAS              151            130
+ ## AACS              225            171
+ ## 
+ ## $samples
+ ##               group lib.size norm.factors
+ ## sgSCR_pre_r1      1  9483595            1
+ ## sgSCR_pre_r2      1 12901299            1
+ ## sgSCR_pre_r3      1  9018163            1
+ ## MBD2KO_pre_r1     1 12424211            1
+ ## MBD2KO_pre_r2     1  9863992            1
+
+<ol start="2">
+<li> Calculate the normalization factors: '' d <nowiki><-</nowiki> edgeR::calcNormFactors(d)'' </li>
+</ol>
+ ## An object of class "DGEList"
+ ## $counts
+ ##        sgSCR_pre_r1 sgSCR_pre_r2 sgSCR_pre_r3 MBD2KO_pre_r1 MBD2KO_pre_r2
+ ## A2M              17           17           14            19            10
+ ## A2ML1            11           15            8            11             5
+ ## A4GALT          130          231          163           292           218
+ ## AAAS             87          130           88           111           127
+ ## AACS            527          768          580           354           326
+ ##        MBD2KO_pre_r3 sgSCR_post_r1 sgSCR_post_r2 sgSCR_post_r3 MBD2KO_post_r1
+ ## A2M               19            23            32            32             25
+ ## A2ML1              9             8            10             9             13
+ ## A4GALT           194           272           355           237            171
+ ## AAAS              72           173           203           132            118
+ ## AACS             281           507           590           440            192
+ ##        MBD2KO_post_r2 MBD2KO_post_r3
+ ## A2M                19             20
+ ## A2ML1              22             12
+ ## A4GALT            228            160
+ ## AAAS              151            130
+ ## AACS              225            171
+ ## 
+ ## $samples
+ ##               group lib.size norm.factors
+ ## sgSCR_pre_r1      1  9483595     1.019650
+ ## sgSCR_pre_r2      1 12901299     1.042066
+ ## sgSCR_pre_r3      1  9018163     1.058364
+ ## MBD2KO_pre_r1     1 12424211     1.019094
+ ## MBD2KO_pre_r2     1  9863992     1.046935
+
+=== Visualizing the Dispersion ===
+;Dispersion
+:measure of how much the variance deviates from the mean
+
+Again using edgeR, can visualize the common and tagwise dispersion.
+ model_design <- model.matrix(~samples$replication + samples$`cell type`+0)
+ d <- edgeR::estimateDisp(d, model_design)
+ norm_counts <- edgeR::cpm(d)
+ norm_counts[1:5,]
+
+ ##        sgSCR_pre_r1 sgSCR_pre_r2 sgSCR_pre_r3 MBD2KO_pre_r1 MBD2KO_pre_r2
+ ## A2M        1.758024     1.264505    1.4668128     1.5006191     0.9683397
+ ## A2ML1      1.137545     1.115739    0.8381788     0.8687795     0.4841698
+ ## A4GALT    13.443712    17.182385   17.0778921    23.0621461    21.1098051
+ ## AAAS       8.996946     9.669740    9.2199663     8.7667747    12.2979140
+ ## AACS      54.498739    57.125851   60.7679598    27.9589032    31.5678737
+ ##        MBD2KO_pre_r3 sgSCR_post_r1 sgSCR_post_r2 sgSCR_post_r3 MBD2KO_post_r1
+ ## A2M        1.8721817     2.4074203     2.5885862      3.756041       3.285409
+ ## A2ML1      0.8868229     0.8373636     0.8089332      1.056386       1.708413
+ ## A4GALT    19.1159607    28.4703613    28.7171282     27.818176      22.472195
+ ## AAAS       7.0945833    18.1079872    16.4213438     15.493668      15.507129
+ ## AACS      27.6885822    53.0679161    47.7270582     51.645559      25.231939
+ ##        MBD2KO_post_r2 MBD2KO_post_r3
+ ## A2M          2.281152       3.124706
+ ## A2ML1        2.641334       1.874823
+ ## A4GALT      27.373824      24.997644
+ ## AAAS        18.129155      20.310586
+ ## AACS        27.013642      26.716232
+
+ # Graph the biological coefficient of variation(BCV), which is squared of dspersion.
+ edgeR::plotBCV(d, col.tagwise = "black", col.common = "red")
+
+[[https://user-images.githubusercontent.com/29262872/74107317-7fa71a00-4b3c-11ea-8dc7-93f1ea4db4b2.png]]
+
+Visualize the representation of the mean-variance relationship.
+
+ edgeR::plotMeanVar(d, show.raw.vars = TRUE, 
+                    show.tagwise.vars = TRUE, 
+                    NBline = TRUE, 
+                    show.ave.raw.vars = TRUE, 
+                    show.binned.common.disp.vars = TRUE)
+
+[[https://user-images.githubusercontent.com/29262872/74107398-81bda880-4b3d-11ea-8ece-20f6101ac097.png]]
+
+== Comparing Normalized vs UnNormalized Data ==
+I looked at the density plot of the normalized, and the unnormalized data to visualize the difference TMM had in my dataset.
+
+ # DENSITY PLOT FOR UNNORMALIZED DATA
+ counts_density <- apply(log2(edgeR::cpm(mapped_genes)), 
+                         2, 
+                         density)
+ #calculate the limits across all the samples
+ xlim <- 0; ylim <- 0
+ for (i in 1:length(counts_density)) {
+   xlim <- range(c(xlim, counts_density[[i]]$x)); 
+   ylim <- range(c(ylim, counts_density[[i]]$y))
+ }
+ cols <- rainbow(length(counts_density))
+ ltys <- rep(1, length(counts_density))
+ #plot the first density plot to initialize the plot
+ plot(counts_density[[1]], xlim=xlim, ylim=ylim, type="n", 
+      ylab="Smoothing density of log2-CPM", main="", cex.lab = 0.85)
+ #plot each line
+ for (i in 1:length(counts_density)) {
+   lines(counts_density[[i]], col=cols[i], lty=ltys[i])
+ } 
+ #create legend
+ legend("topright", colnames(data2plot),  
+        col=cols, lty=ltys, cex=0.75, 
+        border ="blue",  text.col = "green4", 
+        merge = TRUE, bg = "gray90")
+
+[[https://user-images.githubusercontent.com/29262872/74107426-de20c800-4b3d-11ea-8bfb-f4ed928b162d.png]]
+[[https://user-images.githubusercontent.com/29262872/74107438-03add180-4b3e-11ea-944d-09b26b70b738.png]]
+
+= Conclusion =
+* Now I have cleaned, smoothed data that is mapped to HUGO gene symbols
+** Data is now more readable with the gene symbols, more manageable since the rows are uniquely named with the gene symbols
+** can clearly see how the data has been smoothed by looking at the density plot of the normalized data
+* Data is now readily available to be used for further analysis.
+
+= Outlook =
+
+* Start preparing for Assignment 2; keep up to date with the course repo for more info on the next assignment.
+* Finish the following homework
+*# Find an annotation data set (excluding GO and Reactome which I have outlined below as an example) for human genes - any data set that adds functional, process, location, disease status ... to a set of genes.
+*# Record this annotation source in your journal and add it to the list of annotation sources below.
+*# Find out the following information:
+*#* What sort of data is it? What sort of information does it offer us?
+*#* When and where was it published? Was it published?
+*#* Is this annotation set updated regularly or is it a static source?
+*#* Where can I find this data? (link to the download web address or ftp site or publication where it can be found)
+*#* How is the data formatted and released? Does it exist in some sort of standard file format?
+*#* What identifiers are associated with these annotations?
+
+= References =
+# Yu, X., Azzo, A., Bilinovich, S. M., Li, X., Dozmorov, M., Kurita, R., Nakamura, Y., Williams, D. C., Ginder, G. D. (2019) Disruption of the MBD2-NuRD Complex But Not MBD3-NuRD Induces High Level HbF Expression in Human Adult Erythroid Cells. Haematologica 104:2361-2371; doi:10.3324/haematol.2018.210963
+# Davis, S., Meltzer, P. (2007) “GEOquery: a bridge between the Gene Expression Omnibus (GEO) and Bioconductor.” Bioinformatics 14: 1846-1847
+# Robinson MD, McCarthy DJ and Smyth GK (2010). edgeR: a Bioconductor package for differential expression analysis of digital gene expression data. Bioinformatics 26, 139-140
+# McCarthy DJ, Chen Y and Smyth GK (2012). Differential expression analysis of multifactor RNA-Seq experiments with respect to biological variation. Nucleic Acids Research 40, 4288-4297
+# Durinck, S, Spellman, P. T., Birney, E., Huber, w. (2009) Mapping identifiers for the integration of genomic datasets with the R/Bioconductor package biomaRt. Nature Protocols 4, 1184-1191
+# Dunrinck, W., Moreau, Y., Kasprzyk, A., Davis, S., Moor, B. D., Brazma, A., Huber, W. (2005) BioMart and Bioconductor: a powerful link between biological databases and microarray data analysis. Bioinformatics 21, 3439-3440
