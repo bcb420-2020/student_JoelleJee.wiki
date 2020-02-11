@@ -1,0 +1,67 @@
+== Objective & Time ==
+* Find a gene annotation database other than GO.
+* Summarize how it was curated, what it provides, and what file format.
+* time estimated to take: 40 min. 
+* time took: 55 min.
+
+= Human Disease Ontology (DO) = 
+[http://disease-ontology.org/ DO] is a standardized ontology for human disease that provide the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts.<sup>1</sup> From their website, you can view their OBO and OWL trees:
+* OBO tree: separates '''disease''' into
+** ''disease by infectious agent''
+** ''disease of anatomical entity''
+** ''disease of cellular proliferation''
+** ''disease of mental health''
+** ''disease of metabolism''
+** ''genetic disease''
+** ''physical disorder''
+** ''syndrome''
+* OWL tree:
+** ''anatomy''
+** ''cell''
+** ''chebi''
+** ''disease''
+** ''evidence''
+** ''food material''
+** ''inheritance pattern''
+** ''ncbitaxon''
+** ''omim_susceptibilty''
+** ''phenotype''
+** ''sequence''
+** ''symptom''
+** ''transmission process''
+
+== What sort of data is it? What sort of information does it offer us? ==
+The Disease Ontology has been developed as a standardized ontology for human disease with the purpose of providing the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts.<sup>1</sup>
+
+== When and where was it published? == 
+DO was originally published in 2009 under BMC Genomics.<sup>2</sup>
+* [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2709267/ Annotating the human genome with Disease Ontology]
+DO was last published in 2018 under Nucleic acids research.<sup>3</sup>
+* [https://www.ncbi.nlm.nih.gov/pubmed/30407550 Human Disease Ontology 2018 update: classification, content and workflow expansion]
+
+== Is this annotation set updated regularly or is it a static source? ==
+DO is a regularly updated annotation dataset. Through github, they produce monthly data releases along with its release notes.
+
+== Where can I find this data? ==
+Download DO dataset:
+* [https://github.com/DiseaseOntology/HumanDiseaseOntology/tree/master/src/ontology DO's github repo].
+* [http://www.obofoundry.org/ontology/doid.html OBO Foundry which hosts the DO's pre-reasoned doid.owl and doid.obo files]
+** updated '''daily''' from the github repo.
+
+== How is the data formatted and released? Does it exist in some sort of standard file format? ==
+DO semantically integrates and connects disease terms through cross-reference mappings of MeSH, ICD, NCI's thesaurus, SNOMED and OMIM.<sup>1</sup>
+
+DO relase includes more than 9000 DOID disease terms, with more than 60% of them having a textual definition.<sup>3</sup>
+* dataset is available in OWL (doid.owl) and OBO (doid.obo) file format
+** OBO files are human-readable and can be opened with any text editor.
+** OWL files are xml representations of the ontology.
+DO dataset is easily accessible with [https://github.com/DiseaseOntology/HumanDiseaseOntology/tree/master/src/sparql DO SPARQL queries]
+* allows semantic queries and data retrieval of customized DO datasets
+
+== What identifiers are associated with these annotations? ==
+DO identifiers (DOID) is used for DO annotation data, and they can be cross-referenced to entrezegene IDs.
+
+== References ==
+# University of Maryland School of Medicine. ''Institute for Genome Sciences'' (2020) Retrieved from http://disease-ontology.org/
+# Osborne, D. J., Flatow, J., Holko, M., Lin, M. S., Kibbe, W. A., Zhu, L. Danilla, M. I., Feng, G., Chisholm, R. L. (2009) Annotating the human genome with Disease Ontology. ''BMC Genomics'' 10(Suppl 1):S6. doi: 10.1186/1471-2164-10-S1-S6
+# Schriml, L. M., Mitraka, E., Munro, J., Tauber, B., Schor, M., Nickle., L. Felix, V., Jeng, L., Bearer, C., Lichenstein, R., Bisordi, K., et al. (2019) Human Disease Ontology 2018 update: classification, content and workflow expansion. ''Nucleic Acids Res'' 47(D1):D955-D962. doi: 10.1093/nar/gky1032.
