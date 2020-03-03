@@ -29,4 +29,5 @@ __TOC__
 
 == Assignments ==
 [https://bcb420-2020.github.io/student_JoelleJee/A1.html Assignment #1]
+
 [https://bcb420-2020.github.io/student_JoelleJee/A2_YoonsunJee.html Assignment #2]
