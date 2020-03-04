@@ -4,7 +4,32 @@
 
 == Time ==
 * estimated: 8 hours
-* took:
+* took: 10 hours
+
+== Assignment 1 ==
+Included a quick overview of Assignment 1.
+ Publication Title: Disruption of the MBD2-NuRD complex but not MBD3-NuRD induces high level HbF expression in human adult erythroid cells\
+ Publication Date: 2019 Dec\
+ Publication Journal: Haematologica\
+ GEOID: GSE121992\
+ 
+ This study was able to prove that the Nucleosome Remodeling and Deacetylase complex member MBD2 knock-out in primary 
+ human erythroid cells were able to significantly elevate the gamma/gamma+beta mRNA expresssion of HbF, which is known in 
+ the literature to benefit sickle cell anemia patients.\
+ They performed RNA-sequencing of the MBD2KO and the control (sgCSR) cells before and after differentiation to measure the 
+ effect of deficiency of MBD in erythroid differentiation.\
+ They found that MBD2KO in primary human erythroid cells significantly elevate the gamma/gamma+beta mRNA expresssion of 
+ HbF without changing the morphological appearance after differentiation compared to controls. From this finding, the 
+ authors proposed that therapies targeting MBD2 can ameliorate the underlying pathophysiological defects in sickle cell 
+ anemia and beta (beta)-thalassemia.
+ 
+ In assignment 1, the dataset was cleaned by removing outliers, and non-informative datapoints, and mapped to HUGO gene 
+ symbols, and normalized using Timmed Mean of M-Values. In this assignment, the genes will be ranked according to 
+ differential expression and I will perform enrichment analysis to see the dominant themes in the top hits. From the 
+ results, I will determine if my study supports the original finding that the MBD2KO does not have adverse effects on 
+ erythroid cell differentiation.
+
+I had to go back to Assignment 1 and download the '''normalized_counts_data''' and the '''filtered_data''' to use in Assignment 2.
 
 = Differential Gene Expression = 
 == Objective ==
@@ -13,7 +38,29 @@
 
 == Progress ==
 === 1. Calculate p-values for each of the genes in the expression set ===
+# Make a matrix representation of the '''normalized_counts_data'''
+# From the matrix make an Biobase::ExpressionSet object of the dataset
+#* minimalSet = Biobase::ExpressionSet(assayData=expressionMatrix)
+# Make a model for our data
+#* model_design = model.matrix (~samples$cell_type)
+# Fit out data to the model design
+#* fit = limma::lmFit(minimalSet, model_design)
+# Apply empirical Bayes (function eBayes from package limma) and compute the differential expression for the above model. #* This essentially computes the probability of any gene being differentially expressed given its constrasts. 
+#* fit2 = limma::eBayes(fit,trend=TRUE)
 
 === 2. Correct p-values using a multiple hypothesis correction method ===
+We need to correct the p-values using a multiple hypothesis correction method because we need to account for the fact the likelihood of positive result is enhanced by number or replications of each sample.
+# Use the BH (Benjamini-Hochberg) method as it is a very popular method for controlling the false discovery rate in the field of science
+#* fit2_pat = limma::eBayes(fit_pat,trend=TRUE)
+#* output_hits_pat = limma::topTable(fit2_pat, coef=c(2:ncol(model_design_pat)), adjust.method = "BH", number = nrow(expressionMatrix))
+
 === 3. Show the amount of differentially expressed genes using an MA or Volcano plot ===
-=== 4, Visualize the top hits with a heatmap ===
+# use Bioconductor package a4Base::volcanoPlot function to show the differentially expressed genes as a volcano plot
+
+== Gene Enrichment ==
+=== Database used ===
+For gene enrichment analysis, I decided to go with GO Biological Processes to see the erythroid cell differentiation related processes in the differentially expressed genes.
+* used enrichR with GP Biological Process 2018 database (the most recent one available from enrichR)
+
+=== Results ===
+The results seemed close to what was proposed in the original paper: there wasn't a lot of difference between the MBDKO and the control (sgSCR) in terms of biological processes.
