@@ -7,6 +7,8 @@ __TOC__
 * Link to course Repo: [https://github.com/bcb420-2020/student_JoelleJee/]
 
 == Journal Entries ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%2310---Gene-Enrichment-Analysis-Homework Journal entry #10 - Gene Enrichment Analysis Homework]
+
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/%239---Assignment-2-Progress Journal Entry #9 - Assignment 2 Progress]
 
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/%238---Annotation-Data-Set Journal Entry #8 - Annotation Data Set]
