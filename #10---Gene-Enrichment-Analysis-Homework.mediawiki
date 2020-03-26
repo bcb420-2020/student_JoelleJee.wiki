@@ -1,0 +1,44 @@
+= Objective & Time = 
+* Run [https://biit.cs.ut.ee/gprofiler/gost g:profiler] enrichment analysis on the [https://github.com/bcb420-2020/Student_Wiki/blob/master/genelist.txt gene set] with the parameters below:
+** Data sources : Reactome, Go biologoical process, and Wiki pathways
+** Multiple hypothesis testing - Benjamini hochberg
+* Analyze the results by answering questions below
+* Estimated Time: 40 min
+* Actual Time took: 
+
+= Top term returned in each data source = 
+== GO:BP ==
+Immune response (GO:0006955)
+== REAC ==
+Immune System (REAC:R-HSA-168256)
+== WP ==
+TYROBP Causal Network (WP:WP3945)
+
+= How many genes are in each of the above genesets returned? =
+# In the results page, click on the "Detailed Results" tab. 
+# Click on the arrow next to the "stats" heading
+#* see tabs "T" (number genes associated with this term), "Q" (number of genes in the query), "T &cup Q" (number of genes in the query that are associated with this term) and "U" (total number of genes in this geneset)
+
+== GO:BP ==
+There are 2294 genes returned in the top term and total of 17906 genes associated with this data source.
+
+== REAC ==
+There are 2147 genes returned in the top term and total of 10594 genes associated with this data source.
+
+== WP ==
+There are 61 genes returned in the top term and total of 6646 genes associated with this data source.
+
+= How many genes from our query are found in the above genesets? =
+
+== GO:BP ==
+There are 424 genes from our gene query returned in the top term.
+
+== REAC ==
+There are 324 genes from our gene query returned in the top term.
+
+== WP ==
+There are 260 genes from our gene query returned in the top term.
+
+= Change g:profiler settings so that you limit the size of the returned genesets (5 to 200 genes). Did that change the results? = 
+
+This did change the results. For GO:BP, the top hit is now "response to interferon-gamma" (GO:0034341), and for REAC, it is now "Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell" (R-HSA-198933). For WP, the top hit stayed the same.
