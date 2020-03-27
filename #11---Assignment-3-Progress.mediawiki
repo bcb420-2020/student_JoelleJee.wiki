@@ -22,3 +22,9 @@ Rest followed using these two model designs. I saved the ranked list and perform
 ## got this message when the file was in correct format [[https://user-images.githubusercontent.com/29262872/77785911-4581d100-7033-11ea-9928-b2ace7b84376.png | height = 450px]]
 # Upload the enrichment dataset [http://download.baderlab.org/EM_Genesets/February_01_2020/Human/symbol/Human_GOBP_AllPathways_no_GO_iea_February_01_2020_symbol.gmt GO:BP] to GSEA
 ## just like when I uploaded the ranked gene lists, I clicked on the "Browse for files ..." and opened file "Human_GOBP_AllPathways_no_GO_iea_February_01_2020_symbol.gmt.txt"
+# Run GSEA on a Pre-Ranked gene list
+## set "Gene sets database" as the downloaded GO:BP dataset
+## set "Ranked List" as MBD2KO_post.rnk
+## change "Analysis name" as "A_analysis_post"
+## hit "Run"
+## repeat the above steps with MBD2KO_pre.rnk" [[https://user-images.githubusercontent.com/29262872/77802012-6278cd00-7050-11ea-8f8c-02023402bc07.png | height = 500px]]
