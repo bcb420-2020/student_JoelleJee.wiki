@@ -1,0 +1,24 @@
+= Objective & Time =
+* Take the ranked data that was created in Assignment #2 and perform non-thresholded pathway analysis
+** summarize and visualize your results using Cytoscape and the Enrichment map pipeline
+* Time Estimated: 8 hours
+* Time took: 
+
+= Assignment 2 Fixed =
+
+From the comments of Assignment 2, I realized that I performed an ANOVA test instead of testing on the different conditions. So I went back and created a two separate model designs for MBD2KO and sgSCR pre and post differentiation. 
+
+[[https://user-images.githubusercontent.com/29262872/77783395-2bde8a80-702f-11ea-9ef7-9099024f665e.png | height = 300px]]
+
+[[https://user-images.githubusercontent.com/29262872/77783444-4284e180-702f-11ea-9339-a199677fb2fe.png | height = 400px]]
+
+Rest followed using these two model designs. I saved the ranked list and performed a thresholded enrichment analysis.
+
+= Assignment 3 Progress =
+== Non-thresholded enrichment analysis was performed on the ranked gene list from Assignment 2 using GSEA ==
+# Upload the non-thresholded ranked list of genes from Assignment 2: 
+## click "Browse for files ..."
+## selected the ranked gene lists (MBD2KO_post.rnk.txt and MBD2KO_pre.rnk.txt)[[https://user-images.githubusercontent.com/29262872/77785760-0489bc80-7033-11ea-8822-46cbad5f4fff.png | height = 450px]]
+## got this message when the file was in correct format [[https://user-images.githubusercontent.com/29262872/77785911-4581d100-7033-11ea-9928-b2ace7b84376.png | height = 450px]]
+# Upload the enrichment dataset [http://download.baderlab.org/EM_Genesets/February_01_2020/Human/symbol/Human_GOBP_AllPathways_no_GO_iea_February_01_2020_symbol.gmt GO:BP] to GSEA
+## just like when I uploaded the ranked gene lists, I clicked on the "Browse for files ..." and opened file "Human_GOBP_AllPathways_no_GO_iea_February_01_2020_symbol.gmt.txt"
