@@ -28,3 +28,15 @@ Rest followed using these two model designs. I saved the ranked list and perform
 ## change "Analysis name" as "A_analysis_post"
 ## hit "Run"
 ## repeat the above steps with MBD2KO_pre.rnk" [[https://user-images.githubusercontent.com/29262872/77802012-6278cd00-7050-11ea-8f8c-02023402bc07.png | height = 500px]]
+# The results are saved in /Users/Joelle/gsea_home/output folder
+
+== Visualization of the Enrichment Results ==
+
+# Launch Cytoscape
+# Select the result folder and open it 
+#* select the MBD2KO_pre then the MBD2KO_post [[https://user-images.githubusercontent.com/29262872/77832059-98c65300-7109-11ea-884b-0132e367cc56.png | height = 600px]] [[https://user-images.githubusercontent.com/29262872/77832132-1e4a0300-710a-11ea-8aaf-91e5b2eea6bc.png | height = 600px]] [[https://user-images.githubusercontent.com/29262872/77832146-3de12b80-710a-11ea-8c4c-97399ef76304.png | height = 600px]]
+# See the screenshot of the Enrichment Map: 
+#* pre: <br /> [[https://user-images.githubusercontent.com/29262872/77832206-a7f9d080-710a-11ea-9589-5b39a42f7e7f.png | height = 800px]] 
+#* post: <br />[[https://user-images.githubusercontent.com/29262872/77831763-6d426900-7107-11ea-8fd8-903d36b20ce0.png | height = 800px]]
+# Annotate the the maps <br/>
+[[https://user-images.githubusercontent.com/29262872/77832555-64549600-710d-11ea-9826-6d12fad0fcb3.png | height = 450px]] <br /> [[https://user-images.githubusercontent.com/29262872/77832588-a1b92380-710d-11ea-96f9-46a68dc1c3e2.png | height = 450px]]
