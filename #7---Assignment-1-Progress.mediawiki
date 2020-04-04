@@ -234,3 +234,8 @@ I looked at the density plot of the normalized, and the unnormalized data to vis
 # McCarthy DJ, Chen Y and Smyth GK (2012). Differential expression analysis of multifactor RNA-Seq experiments with respect to biological variation. Nucleic Acids Research 40, 4288-4297
 # Durinck, S, Spellman, P. T., Birney, E., Huber, w. (2009) Mapping identifiers for the integration of genomic datasets with the R/Bioconductor package biomaRt. Nature Protocols 4, 1184-1191
 # Dunrinck, W., Moreau, Y., Kasprzyk, A., Davis, S., Moor, B. D., Brazma, A., Huber, W. (2005) BioMart and Bioconductor: a powerful link between biological databases and microarray data analysis. Bioinformatics 21, 3439-3440
+
+== Next Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%238---Annotation-Data-Set Journal Entry #8 Annotation Data Set]
+== Previous Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%236---Lecture-3-Notes Journal Entry #6 Lecture 3 Notes]
