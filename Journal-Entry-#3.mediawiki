@@ -80,3 +80,6 @@ Notes:
 
 == Next Journal ==
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/%234---Abstractions-for-Bioinformatics Journal Entry #4 Abstractions for Bioinformatics]
+
+== Previous Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%232 Journal Entry #2 Basic Course Prep]
