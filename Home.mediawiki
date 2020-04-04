@@ -35,6 +35,8 @@ __TOC__
 
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Insight-%232 Insight #2]
 
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Insight-%233 Insight #3]
+
 == Assignments ==
 [https://bcb420-2020.github.io/student_JoelleJee/A1.html Assignment #1]
 
