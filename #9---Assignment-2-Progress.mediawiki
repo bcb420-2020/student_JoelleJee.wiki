@@ -64,3 +64,9 @@ For gene enrichment analysis, I decided to go with GO Biological Processes to se
 
 === Results ===
 The results seemed close to what was proposed in the original paper: there wasn't a lot of difference between the MBDKO and the control (sgSCR) in terms of biological processes.
+
+== Next Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%2310---Gene-Enrichment-Analysis-Homework Journal Entry #10 Gene Enrichment Analysis Homework]
+
+== Previous Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%238---Annotation-Data-Set Journal entry #8 Annotation Data set]
