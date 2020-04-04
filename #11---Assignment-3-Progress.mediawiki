@@ -60,3 +60,6 @@ For visualizing the dark matter with a heatmap:
 == Final Assignment 3 ==
 
 [https://github.com/bcb420-2020/student_JoelleJee/blob/master/A3_YoonsunJee.Rmd Assignment 3]
+
+== Previous Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%2310---Gene-Enrichment-Analysis-Homework Journal entry #10 Gene Enrichment Analysis Homework]
