@@ -40,3 +40,23 @@ Rest followed using these two model designs. I saved the ranked list and perform
 #* post: <br />[[https://user-images.githubusercontent.com/29262872/77831763-6d426900-7107-11ea-8fd8-903d36b20ce0.png | height = 800px]]
 # Annotate the the maps <br/>
 [[https://user-images.githubusercontent.com/29262872/77832555-64549600-710d-11ea-9826-6d12fad0fcb3.png | height = 450px]] <br /> [[https://user-images.githubusercontent.com/29262872/77832588-a1b92380-710d-11ea-96f9-46a68dc1c3e2.png | height = 450px]]
+
+== Visualizing Dark Matter ==
+Dark matter genes are genes from the expression file that are not annotated to any of the pathways. 
+
+In this assignment, we specifically looked at genes that had significant differential expression but was not annotated to either any of the pathways returned in the analysis, or any of the pathways in the gene sets used for analysis.
+
+
+Computing dark matter was quite simple:
+# pull all significant genes from expression file (set A)
+# pull all genes annotated in the pathway analysis (set B)
+# using R functions ''setdiff(), intersect(), union()'', properly subtract set B from set A
+
+
+For visualizing the dark matter with a heatmap:
+# extract the expression data of all the dark matter genes
+# use that expression matrix and R package ''ComplexHeatmap'' to create a heatmap.
+
+== Final Assignment 3 ==
+
+[https://github.com/bcb420-2020/student_JoelleJee/blob/master/A3_YoonsunJee.Rmd Assignment 3]
