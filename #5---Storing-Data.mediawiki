@@ -37,3 +37,9 @@ Notes:
  $ taxonomyID: int 559292
  $ sequence  :List of 1
   ..$ : chr  "MSNQIYSARYSGVDVYEFIHSTGSIMKRKKDDWVNATHILKAANFAKAKRTRILEKEVLKETHEKVQGGF" "GKYQGTWVPLNIAKQLAEKFSVYDQLKPLFDFTQTDGSASPPPAPKHHHASKVDRKKAIRSASTSAIMET" "KRNNKKAEENQFQSSKILGNPTAAPRKRGRPVGSTRGSRRKLGVNLQRSQSDMGFPRPAIPNSSISTTQL" "PSIRSTMGPQSPTLGILEEERHDSRQQQPQQNNSAQFKEIDLEDGLSSDVEPSQQLQQVFNQNTGFVPQQ" ...
+
+== Next Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%236---Lecture-3-Notes Journal Entry #6 Lecture 3 Notes]
+
+== Previous Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%234---Abstractions-for-Bioinformatics Journal Entry #4 Abstractions for Bioinformatics]
