@@ -118,3 +118,6 @@ Filters
 * Reviewed some of the materials from BCB441 to prep for the Quiz
 * For the next class, review my journal entries
 * Prep for next class
+
+== Next Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%235---Storing-Data Journal Entry #5 Storing Data]
