@@ -30,7 +30,11 @@ __TOC__
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%231 Journal Entry #1 - Initial Setup]
 
 == Insights ==
+
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Insight-%231 Insight #1]
+
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Insight-%232 Insight #2]
+
 == Assignments ==
 [https://bcb420-2020.github.io/student_JoelleJee/A1.html Assignment #1]
 
