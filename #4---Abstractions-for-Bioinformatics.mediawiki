@@ -121,3 +121,6 @@ Filters
 
 == Next Journal ==
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/%235---Storing-Data Journal Entry #5 Storing Data]
+
+== Previous Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%233 Journal Entry #3 R Basics]
