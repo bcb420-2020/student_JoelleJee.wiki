@@ -65,3 +65,9 @@ DO identifiers (DOID) is used for DO annotation data, and they can be cross-refe
 # University of Maryland School of Medicine. ''Institute for Genome Sciences'' (2020) Retrieved from http://disease-ontology.org/
 # Osborne, D. J., Flatow, J., Holko, M., Lin, M. S., Kibbe, W. A., Zhu, L. Danilla, M. I., Feng, G., Chisholm, R. L. (2009) Annotating the human genome with Disease Ontology. ''BMC Genomics'' 10(Suppl 1):S6. doi: 10.1186/1471-2164-10-S1-S6
 # Schriml, L. M., Mitraka, E., Munro, J., Tauber, B., Schor, M., Nickle., L. Felix, V., Jeng, L., Bearer, C., Lichenstein, R., Bisordi, K., et al. (2019) Human Disease Ontology 2018 update: classification, content and workflow expansion. ''Nucleic Acids Res'' 47(D1):D955-D962. doi: 10.1093/nar/gky1032.
+
+== Next Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%239---Assignment-2-Progress Journal Entry #9 Assignment 2 Progress]
+
+== Previous Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%237---Assignment-1-Progress Journal Entry #7 Assignment 1 Progress]
