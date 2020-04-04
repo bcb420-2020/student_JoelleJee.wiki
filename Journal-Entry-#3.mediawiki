@@ -78,3 +78,5 @@ Notes:
 Notes:
 * Instead of giving a default value to a parameter, use '''if (missing(param1)) {do}''' to allow more complex computation to be done
 
+== Next Journal ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/%234---Abstractions-for-Bioinformatics Journal Entry #4 Abstractions for Bioinformatics]
