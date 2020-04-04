@@ -93,3 +93,6 @@ Notes on [https://bcb420-2020.github.io/General_course_prep/boris_docs/BIN-Info_
 
 == Next Journal Entry ==
 [https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%233 Journal Entry #3 - R basics]
+
+== Previous Journal Entry ==
+[https://github.com/bcb420-2020/student_JoelleJee/wiki/Journal-Entry-%231 Journal Entry #1 Initial Set up]
